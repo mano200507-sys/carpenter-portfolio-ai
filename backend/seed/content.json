@@ -1,0 +1,85 @@
+{
+  "_note": "PLACEHOLDER SEED DATA ONLY — replace with real photos, descriptions, and regional translations supplied by <OWNER> before production launch (see spec.md Gate 2 C2/C3/C6).",
+  "services": [
+    {
+      "id": "custom_furniture",
+      "name_en": "Custom Furniture",
+      "name_local": "कस्टम फर्नीचर (प्लेसहोल्डर)",
+      "description_en": "Tables, beds, cabinets, and made-to-order wood pieces.",
+      "description_local": "टेबल, बेड, कैबिनेट और ऑर्डर पर बने लकड़ी के फर्नीचर।",
+      "sort_order": 1
+    },
+    {
+      "id": "home_interiors",
+      "name_en": "Home Interiors",
+      "name_local": "होम इंटीरियर (प्लेसहोल्डर)",
+      "description_en": "Wardrobes, modular kitchens, lofts, and full-room woodwork.",
+      "description_local": "वार्डरोब, मॉड्यूलर किचन, लॉफ्ट और कमरे का पूरा वुडवर्क।",
+      "sort_order": 2
+    },
+    {
+      "id": "repairs",
+      "name_en": "Repairs",
+      "name_local": "रिपेयर (प्लेसहोल्डर)",
+      "description_en": "Door alignment, hinges, locks, polish, and furniture restoration.",
+      "description_local": "दरवाजे की सेटिंग, कब्जे, ताले, पॉलिश और फर्नीचर मरम्मत।",
+      "sort_order": 3
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-001",
+      "slug": "sample-teak-dining-table",
+      "category": "custom_furniture",
+      "title_en": "[Sample] 6-Seater Teak Dining Table",
+      "title_local": "[सैंपल] 6-सीटर सागवान डाइनिंग टेबल",
+      "summary_en": "Placeholder entry — replace with real project photo, wood type, and finish notes supplied by the carpenter.",
+      "summary_local": "प्लेसहोल्डर प्रविष्टि — असली फोटो और जानकारी से बदलें।",
+      "location_area": "Local area (placeholder)",
+      "completion_label": "Sample Placeholder",
+      "cover_image_url": "/media/projects/proj-001-cover.svg",
+      "gallery_urls": [
+        "/media/projects/proj-001-cover.svg"
+      ],
+      "featured": true,
+      "published": true,
+      "sort_order": 1
+    },
+    {
+      "id": "proj-002",
+      "slug": "sample-modular-wardrobe",
+      "category": "home_interiors",
+      "title_en": "[Sample] Modular Wardrobe & Loft",
+      "title_local": "[सैंपल] मॉड्यूलर वार्डरोब और लॉफ्ट",
+      "summary_en": "Placeholder entry — floor-to-ceiling wardrobe layout awaiting real project photo and notes.",
+      "summary_local": "प्लेसहोल्डर प्रविष्टि — असली फोटो और जानकारी से बदलें।",
+      "location_area": "Local area (placeholder)",
+      "completion_label": "Sample Placeholder",
+      "cover_image_url": "/media/projects/proj-002-cover.svg",
+      "gallery_urls": [
+        "/media/projects/proj-002-cover.svg"
+      ],
+      "featured": true,
+      "published": true,
+      "sort_order": 2
+    },
+    {
+      "id": "proj-003",
+      "slug": "sample-door-hinge-repair",
+      "category": "repairs",
+      "title_en": "[Sample] Door Alignment & Hinge Restoration",
+      "title_local": "[सैंपल] दरवाजा सेटिंग और कब्जे की मरम्मत",
+      "summary_en": "Placeholder entry — frame adjustment, hinge replacement, and surface touch-up awaiting real photo.",
+      "summary_local": "प्लेसहोल्डर प्रविष्टि — असली फोटो और जानकारी से बदलें।",
+      "location_area": "Local area (placeholder)",
+      "completion_label": "Sample Placeholder",
+      "cover_image_url": "/media/projects/proj-003-cover.svg",
+      "gallery_urls": [
+        "/media/projects/proj-003-cover.svg"
+      ],
+      "featured": true,
+      "published": true,
+      "sort_order": 3
+    }
+  ]
+}

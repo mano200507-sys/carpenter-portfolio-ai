@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c99a6b"/>
+      <stop offset="100%" stop-color="#7c4d25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g stroke="rgba(255,255,255,0.18)" stroke-width="2" fill="none">
+    <path d="M0 90 Q200 65 400 95 T800 85"/>
+    <path d="M0 190 Q240 215 480 180 T800 200"/>
+    <path d="M0 320 Q180 295 420 330 T800 310"/>
+    <path d="M0 420 Q260 445 520 410 T800 430"/>
+  </g>
+  <text x="40" y="420" fill="#fff9f0" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Sample Placeholder Photo</text>
+  <text x="40" y="458" fill="rgba(255,249,240,0.88)" font-family="system-ui, sans-serif" font-size="20">Custom Furniture — Replace with owner photo</text>
+</svg>

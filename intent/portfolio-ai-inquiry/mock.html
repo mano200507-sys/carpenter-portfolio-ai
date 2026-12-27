@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carpenter Portfolio &amp; AI Inquiry — Stage 2 Visual Mock</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #ffffff;
+      --surface-warm: #efe7da;
+      --ink: #231b15;
+      --muted: #695a4e;
+      --wood: #7c4d25;
+      --wood-dark: #5b3719;
+      --whatsapp: #1b8744;
+      --whatsapp-dark: #146a35;
+      --border: #dfd5c7;
+      --warn-bg: #fff3df;
+      --warn-border: #d99b38;
+      --err-bg: #fdecec;
+      --err-ink: #8f1d1d;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(35, 27, 21, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #e9e2d6;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Reviewer Controls Bar (Mock-only chrome) */
+    .mock-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #231b15;
+      color: #f7f1e7;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .mock-bar strong { color: #f0c27b; }
+    .mock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mock-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #59493b;
+      background: #33271e;
+      color: #f7f1e7;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .mock-btn.active {
+      background: #f0c27b;
+      color: #231b15;
+      border-color: #f0c27b;
+      font-weight: 600;
+    }
+
+    /* Mobile-first App Frame */
+    .stage {
+      padding: 16px 10px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      border-radius: 26px;
+      box-shadow: 0 18px 48px rgba(35, 27, 21, 0.2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 760px;
+    }
+    .app.desktop {
+      max-width: 1040px;
+      border-radius: 16px;
+      min-height: 680px;
+    }
+
+    .flag-note {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      color: #5c3d0c;
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--wood-dark);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .lang-toggle {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 18px 16px 14px;
+      background: linear-gradient(155deg, #fffaf2 0%, #f1e6d6 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-wa:hover { background: var(--whatsapp-dark); }
+    .btn-call { background: var(--surface); color: var(--wood-dark); border: 1.5px solid var(--wood); }
+    .btn-ai { background: var(--wood); color: #fff; grid-column: span 2; }
+    .btn-ai:hover { background: var(--wood-dark); }
+
+    /* Tabs */
+    .view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--wood-dark);
+      border-bottom-color: var(--wood);
+    }
+
+    main {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      min-height: 44px;
+      white-space: nowrap;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--wood);
+      color: #fff;
+      border-color: var(--wood);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .app.desktop .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .card-art {
+      height: 120px;
+      background: linear-gradient(135deg, #c99a6b, #8b5a2b);
+      color: #fff9f0;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .card-art.interiors { background: linear-gradient(135deg, #8c6e54, #4f3a29); }
+    .card-art.repairs { background: linear-gradient(135deg, #a67c52, #614124); }
+    .card-body { padding: 12px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wood-dark);
+      background: var(--surface-warm);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .card h3 { margin: 0 0 4px; font-size: 15px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Detail view */
+    .detail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .detail-hero {
+      height: 170px;
+      background: linear-gradient(135deg, #b88450, #6c431f);
+      color: #fff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .back-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(35, 27, 21, 0.65);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .detail-content { padding: 14px; }
+    .detail-content h2 { margin: 4px 0 8px; font-size: 20px; }
+
+    /* AI Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      max-width: 90%;
+    }
+    .bubble.ai {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .bubble.user {
+      background: var(--wood);
+      color: #fff;
+      align-self: flex-end;
+    }
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .summary-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--whatsapp);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .summary-card h4 { margin: 0 0 6px; color: var(--whatsapp-dark); }
+    .summary-card textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chat-input-row input {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      font-size: 14px;
+    }
+
+    /* State Panels */
+    .state-panel {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .state-panel.error {
+      background: var(--err-bg);
+      border-color: #d98282;
+      color: var(--err-ink);
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--surface-warm);
+      border-top-color: var(--wood);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .skeleton {
+      height: 150px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, #ede5d9 25%, #f7f2ea 50%, #ede5d9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    footer.sticky-cta {
+      position: sticky;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-bar">
+    <div><strong>Stage 2 Visual Mock</strong> · State preview for Gate 2</div>
+    <div class="mock-controls">
+      <button class="mock-btn active" data-state="initial">Initial</button>
+      <button class="mock-btn" data-state="in-progress">In-progress</button>
+      <button class="mock-btn" data-state="completed">Completed</button>
+      <button class="mock-btn" data-state="empty">Empty / 404</button>
+      <button class="mock-btn" data-state="error">Error / Offline</button>
+      <button class="mock-btn" id="viewportToggle">Desktop view</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="app" id="appFrame">
+      <div class="flag-note">
+        <strong>Gate 2 Placeholder:</strong> Sample project cards, contact numbers, and regional language label are illustrative only — replace with <code>&lt;OWNER&gt;</code> assets before launch (see <code>spec.md</code> C1–C6).
+      </div>
+
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-name" id="brandName">&lt;PROJECT_NAME&gt; Carpentry</span>
+          <span class="brand-sub" id="brandSub">Custom Furniture · Interiors · Repairs</span>
+        </div>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN / Regional</button>
+      </header>
+
+      <section class="hero">
+        <h1 id="heroTitle">Solid woodwork built for your home.</h1>
+        <p id="heroDesc">Browse real projects below, then message or call directly — or let the AI helper prepare your inquiry in seconds.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="#whatsapp-mock" id="heroWa">WhatsApp</a>
+          <a class="btn btn-call" href="#call-mock" id="heroCall">Call Now</a>
+          <button class="btn btn-ai" id="heroAiBtn">Ask AI Helper to Plan Your Inquiry</button>
+        </div>
+      </section>
+
+      <nav class="view-tabs" aria-label="Primary views">
+        <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+        <button class="tab-btn" data-tab="detail">Project Detail</button>
+        <button class="tab-btn" data-tab="ai">AI Helper</button>
+      </nav>
+
+      <main id="mainContent"></main>
+
+      <footer class="sticky-cta">
+        <a class="btn btn-wa" href="#whatsapp-mock">WhatsApp</a>
+        <a class="btn btn-call" href="#call-mock">Call Now</a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      view: "portfolio",
+      uiState: "initial",
+      category: "all",
+      lang: "en",
+      desktop: false,
+      summary: "Project: Custom 3-door bedroom wardrobe\nArea: [Owner's city/area]\nTimeline: Next month\nNotes: Needs sliding doors and warm oak finish. Please share availability for a site visit."
+    };
+
+    const sampleProjects = [
+      { id: "proj-001", category: "custom_furniture", badge: "Custom Furniture", title: "6-Seater Teak Dining Table", desc: "Sample card — solid wood finish with beveled edges.", cls: "" },
+      { id: "proj-002", category: "home_interiors", badge: "Home Interiors", title: "Modular Wardrobe & Loft", desc: "Sample card — floor-to-ceiling storage with soft-close doors.", cls: "interiors" },
+      { id: "proj-003", category: "repairs", badge: "Repairs", title: "Main Door & Hinge Restoration", desc: "Sample card — frame alignment, polish, and lock replacement.", cls: "repairs" }
+    ];
+
+    const copy = {
+      en: {
+        heroTitle: "Solid woodwork built for your home.",
+        heroDesc: "Browse real projects below, then message or call directly — or let the AI helper prepare your inquiry in seconds.",
+        langBtn: "EN / Regional"
+      },
+      local: {
+        heroTitle: "[Regional Language Heading — C2]",
+        heroDesc: "[Regional language intro confirming services, portfolio trust, and direct WhatsApp/call handoff.]",
+        langBtn: "Regional / EN"
+      }
+    };
+
+    const main = document.getElementById("mainContent");
+
+    function renderPortfolio() {
+      const chips = [
+        ["all", "All Work"],
+        ["custom_furniture", "Custom Furniture"],
+        ["home_interiors", "Home Interiors"],
+        ["repairs", "Repairs"]
+      ].map(([val, label]) =>
+        `<button class="chip ${state.category === val ? "active" : ""}" data-cat="${val}">${label}</button>`
+      ).join("");
+
+      if (state.uiState === "in-progress") {
+        return `<div class="filters">${chips}</div><div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
+      }
+      if (state.uiState === "empty") {
+        return `
+          <div class="filters">${chips}</div>
+          <div class="state-panel">
+            <h3>No projects in this category yet</h3>
+            <p>Message us on WhatsApp or call to see recent photos directly from the workshop.</p>
+            <div class="cta-row" style="margin-top:12px;">
+              <a class="btn btn-wa" href="#whatsapp-mock">WhatsApp</a>
+              <a class="btn btn-call" href="#call-mock">Call Now</a>
+            </div>
+          </div>`;
+      }
+      if (state.uiState === "error") {
+        return `
+          <div class="filters">${chips}</div>
+          <div class="state-panel error">
+            <h3>Could not load portfolio right now</h3>
+            <p>You appear to be offline or the server is unreachable. You can still contact the carpenter directly.</p>
+            <div class="cta-row" style="margin-top:12px;">
+              <a class="btn btn-wa" href="#whatsapp-mock">WhatsApp</a>
+              <a class="btn btn-call" href="#call-mock">Call Now</a>
+            </div>
+          </div>`;
+      }
+
+      const items = state.category === "all"
+        ? sampleProjects
+        : sampleProjects.filter(p => p.category === state.category);
+
+      return `
+        <div class="filters">${chips}</div>
+        <div class="grid">
+          ${items.map(p => `
+            <article class="card" data-open-detail="true">
+              <div class="card-art ${p.cls}">Sample Photo Slot (${p.badge})</div>
+              <div class="card-body">
+                <span class="badge">${p.badge}</span>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+        ${state.uiState === "completed" ? `<p style="font-size:12px;color:#146a35;margin-top:12px;font-weight:600;">✓ Portfolio loaded and ready for direct WhatsApp/call handoff.</p>` : ""}
+      `;
+    }
+
+    function renderDetail() {
+      if (state.uiState === "empty") {
+        return `
+          <div class="state-panel">
+            <h3>Project not found (404)</h3>
+            <p>This work item may have been removed. Browse all projects or ask on WhatsApp.</p>
+            <button class="btn btn-call" style="margin-top:10px;" data-go-portfolio="true">Back to Portfolio</button>
+          </div>`;
+      }
+      if (state.uiState === "in-progress") {
+        return `<div class="skeleton" style="height:280px;"></div>`;
+      }
+      if (state.uiState === "error") {
+        return `<div class="state-panel error"><h3>Unable to load project details</h3><p>Check your connection or call the carpenter directly.</p></div>`;
+      }
+      return `
+        <div class="detail-box">
+          <div class="detail-hero">
+            <button class="back-btn" data-go-portfolio="true">← Back to Portfolio</button>
+            <div>Sample Photo Gallery · 1 / 3</div>
+          </div>
+          <div class="detail-content">
+            <span class="badge">Home Interiors</span>
+            <h2>Modular Wardrobe &amp; Loft</h2>
+            <p style="font-size:14px;color:var(--muted);">Sample project description. Replace with real wood type, dimensions, and completion notes supplied by <code>&lt;OWNER&gt;</code>.</p>
+            <div class="cta-row" style="margin-top:14px;">
+              <a class="btn btn-wa" href="#whatsapp-mock">Ask About Similar Work</a>
+              <a class="btn btn-call" href="#call-mock">Call Now</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAI() {
+      if (state.uiState === "error") {
+        return `
+          <div class="state-panel error">
+            <h3>AI helper is temporarily unavailable</h3>
+            <p>No problem — your message is safe. Reach out directly on WhatsApp or call now.</p>
+            <div class="cta-row" style="margin-top:12px;">
+              <a class="btn btn-wa" href="#whatsapp-mock">Send on WhatsApp</a>
+              <a class="btn btn-call" href="#call-mock">Call Now</a>
+            </div>
+          </div>`;
+      }
+      if (state.uiState === "empty") {
+        return `
+          <div class="state-panel">
+            <h3>Start a quick project chat</h3>
+            <p>Ask about custom furniture, home interiors, or repairs. No prices are promised without the carpenter's confirmation (pending Gate 2 C1).</p>
+            <div class="quick-prompts" style="justify-content:center;margin-top:10px;">
+              <button class="chip" data-demo-complete="true">Custom wardrobe</button>
+              <button class="chip" data-demo-complete="true">Kitchen repair</button>
+              <button class="chip" data-demo-complete="true">Dining table</button>
+            </div>
+          </div>`;
+      }
+
+      const typing = state.uiState === "in-progress"
+        ? `<div class="bubble ai">Preparing your next question… <span style="opacity:.6;">● ● ●</span></div>`
+        : "";
+
+      const summary = state.uiState === "completed"
+        ? `
+          <div class="summary-card">
+            <h4>Review &amp; Edit Before Sending</h4>
+            <textarea id="summaryInput">${state.summary}</textarea>
+            <div class="cta-row">
+              <a class="btn btn-wa" id="waSendBtn" href="#">Send on WhatsApp</a>
+              <a class="btn btn-call" href="#call-mock">Call Now</a>
+            </div>
+          </div>`
+        : "";
+
+      return `
+        <div class="chat-box">
+          <div class="bubble ai">Namaste! I can help you explain your carpentry need and prepare a neat summary for WhatsApp or a call. What work are you planning?</div>
+          ${state.uiState !== "initial" ? `<div class="bubble user">I need a 3-door bedroom wardrobe next month.</div>` : ""}
+          ${typing}
+          ${summary}
+          ${state.uiState === "initial" ? `
+            <div class="quick-prompts">
+              <button class="chip" data-demo-complete="true">Custom wardrobe</button>
+              <button class="chip" data-demo-complete="true">Home interior work</button>
+              <button class="chip" data-demo-complete="true">Door / furniture repair</button>
+            </div>` : ""}
+          <div class="chat-input-row">
+            <input type="text" placeholder="Type your question or project need..." aria-label="Message AI helper" />
+            <button class="btn btn-ai" style="grid-column:auto;" data-demo-progress="true">Send</button>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const c = copy[state.lang];
+      document.getElementById("heroTitle").textContent = c.heroTitle;
+      document.getElementById("heroDesc").textContent = c.heroDesc;
+      document.getElementById("langToggle").textContent = c.langBtn;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.view);
+      });
+      document.querySelectorAll("[data-state]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.state === state.uiState);
+      });
+      document.getElementById("appFrame").classList.toggle("desktop", state.desktop);
+
+      if (state.view === "portfolio") main.innerHTML = renderPortfolio();
+      else if (state.view === "detail") main.innerHTML = renderDetail();
+      else main.innerHTML = renderAI();
+
+      const summaryInput = document.getElementById("summaryInput");
+      const waSendBtn = document.getElementById("waSendBtn");
+      if (summaryInput && waSendBtn) {
+        const updateHref = () => {
+          state.summary = summaryInput.value;
+          waSendBtn.href = `https://wa.me/?text=${encodeURIComponent(state.summary)}`;
+        };
+        updateHref();
+        summaryInput.addEventListener("input", updateHref);
+      }
+
+      main.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => { state.category = btn.dataset.cat; render(); });
+      });
+      main.querySelectorAll("[data-open-detail]").forEach(el => {
+        el.addEventListener("click", () => { state.view = "detail"; render(); });
+      });
+      main.querySelectorAll("[data-go-portfolio]").forEach(btn => {
+        btn.addEventListener("click", () => { state.view = "portfolio"; render(); });
+      });
+      main.querySelectorAll("[data-demo-complete]").forEach(btn => {
+        btn.addEventListener("click", () => { state.uiState = "completed"; render(); });
+      });
+      main.querySelectorAll("[data-demo-progress]").forEach(btn => {
+        btn.addEventListener("click", () => { state.uiState = "in-progress"; render(); });
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.view = btn.dataset.tab; render(); });
+    });
+    document.querySelectorAll("[data-state]").forEach(btn => {
+      btn.addEventListener("click", () => { state.uiState = btn.dataset.state; render(); });
+    });
+    document.getElementById("heroAiBtn").addEventListener("click", () => {
+      state.view = "ai";
+      render();
+    });
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "local" : "en";
+      render();
+    });
+    document.getElementById("viewportToggle").addEventListener("click", (e) => {
+      state.desktop = !state.desktop;
+      e.target.textContent = state.desktop ? "Mobile view" : "Desktop view";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

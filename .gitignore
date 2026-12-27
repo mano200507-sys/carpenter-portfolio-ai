@@ -1,0 +1,20 @@
+# Secrets & env
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+backend/data/*.db
+backend/data/*.db-*
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

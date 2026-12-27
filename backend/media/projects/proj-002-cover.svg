@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8c6e54"/>
+      <stop offset="100%" stop-color="#4f3a29"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="2" fill="none">
+    <rect x="70" y="70" width="190" height="270" rx="8"/>
+    <rect x="280" y="70" width="190" height="270" rx="8"/>
+    <rect x="490" y="70" width="240" height="270" rx="8"/>
+  </g>
+  <text x="40" y="420" fill="#fff9f0" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Sample Placeholder Photo</text>
+  <text x="40" y="458" fill="rgba(255,249,240,0.88)" font-family="system-ui, sans-serif" font-size="20">Home Interiors — Replace with owner photo</text>
+</svg>

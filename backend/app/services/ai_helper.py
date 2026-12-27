@@ -82,14 +82,17 @@ TIMELINE_PATTERNS = re.compile(
 )
 
 SIZE_PATTERNS = re.compile(
-    r"\b(\d+\s*(ft|feet|foot|cm|mm|inch|in|door|seater|x\s*\d+))\b|दरवाजे|सीटर|फुट",
+    r"\b(\d+[\s-]*(ft|feet|foot|cm|mm|inch|in|door|seater|x\s*\d+))\b|दरवाजे|सीटर|फुट",
     re.IGNORECASE,
 )
 
 FORBIDDEN_PRICE_OUTPUT = re.compile(
     r"(₹|\$|€|£|rs\.?\s*\d|inr\s*\d|\d+\s*/-|\b\d+(?:\.\d+)?k\b"
-    r"|\b\d+\s*(rupees|rs|inr|dollars|usd)\b"
-    r"|ready\s+in\s+\d+\s*(days?|weeks?|months?))",
+    r"|\b\d+(?:,\d+)*\s*(rupees|rs|inr|dollars|usd)\b"
+    r"|\b(hundred|thousand|lakhs?|crores?)\s+(rupees|rs|inr|dollars|usd)\b"
+    r"|\b(by|on)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)\b"
+    r"|\b(ready\s+)?(in|within)\s+\d+\s*(days?|weeks?|months?)\b"
+    r"|\bguaranteed\b)",
     re.IGNORECASE,
 )
 

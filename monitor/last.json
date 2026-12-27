@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-27T09:58:06.549658+00:00",
+  "source": "fixture-normal",
+  "baseline_window_days": 30,
+  "overall_band": "ok",
+  "permitted_action": "ok",
+  "metrics": {
+    "error_rate": {
+      "current": 0.005,
+      "baseline_mean": 0.004367,
+      "baseline_stddev": 0.000948,
+      "sigma": 0.668,
+      "slow_drift": false,
+      "direction": "higher_is_worse",
+      "unit": "ratio",
+      "band": "ok",
+      "action": "ok"
+    },
+    "latency_ms": {
+      "current": 124.0,
+      "baseline_mean": 122.033333,
+      "baseline_stddev": 4.004026,
+      "sigma": 0.491,
+      "slow_drift": false,
+      "direction": "higher_is_worse",
+      "unit": "ms",
+      "band": "ok",
+      "action": "ok"
+    },
+    "availability": {
+      "current": 0.999,
+      "baseline_mean": 0.999,
+      "baseline_stddev": 0.000683,
+      "sigma": 0.0,
+      "slow_drift": false,
+      "direction": "lower_is_worse",
+      "unit": "ratio",
+      "band": "ok",
+      "action": "ok"
+    }
+  }
+}

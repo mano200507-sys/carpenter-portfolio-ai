@@ -9,6 +9,15 @@
             "command": "python .claude/hooks/lock_tests.py"
           }
         ]
+      },
+      {
+        "matcher": "Bash|mcp__.*(deploy|cloud|gcp|aws|azure|vercel|netlify|cloudflare|hostinger|vps|k8s|kubectl|terraform|dns|domain|billing|stripe|dak-).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/release_gate.py"
+          }
+        ]
       }
     ]
   }

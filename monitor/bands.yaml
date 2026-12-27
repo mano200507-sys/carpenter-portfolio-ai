@@ -1,0 +1,25 @@
+# Deterministic anomaly escalation bands (NO AI logic)
+# Rolling baseline window: 30 days
+baseline_window_days: 30
+
+bands:
+  minor_blip:
+    sigma_threshold: 1.0
+    action: log_only
+  drift_warning:
+    sigma_threshold: 2.0
+    action: read_only_diagnosis
+  incident:
+    sigma_threshold: 3.0
+    action: rollback_and_draft_intent
+
+metrics:
+  error_rate:
+    direction: higher_is_worse
+    unit: ratio
+  latency_ms:
+    direction: higher_is_worse
+    unit: ms
+  availability:
+    direction: lower_is_worse
+    unit: ratio

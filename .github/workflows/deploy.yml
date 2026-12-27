@@ -1,0 +1,108 @@
+name: Deploy Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: "Target deployment label (e.g., staging or production)"
+        required: true
+        default: "production"
+        type: choice
+        options:
+          - staging
+          - production
+      image_tag:
+        description: "Commit SHA to deploy (leave blank for current HEAD SHA)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    name: Build & Push Versioned Images
+    runs-on: ubuntu-latest
+    outputs:
+      sha_tag: ${{ steps.meta.outputs.sha_tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute commit SHA tag
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.image_tag }}"
+          if [[ -z "$TAG" ]]; then
+            TAG="${{ github.sha }}"
+          fi
+          echo "sha_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & push backend image
+        run: |
+          IMAGE="ghcr.io/${{ github.repository_owner }}/carpenter-backend:${{ steps.meta.outputs.sha_tag }}"
+          docker build -t "$IMAGE" ./backend
+          docker push "$IMAGE"
+
+      - name: Build & push frontend image
+        run: |
+          IMAGE="ghcr.io/${{ github.repository_owner }}/carpenter-frontend:${{ steps.meta.outputs.sha_tag }}"
+          docker build -t "$IMAGE" -f ./frontend/Dockerfile .
+          docker push "$IMAGE"
+
+  deploy:
+    name: Deploy (Requires Owner Approval)
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    # Protected GitHub Environment — configure <OWNER> as a required reviewer.
+    environment:
+      name: ${{ github.event.inputs.deploy_target }}
+      url: ${{ vars.APP_PUBLIC_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy versioned images to <DEPLOY_TARGET>
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.sha_tag }}
+          APP_PUBLIC_URL: ${{ vars.APP_PUBLIC_URL }}
+        run: |
+          if [[ -z "${DEPLOY_HOST:-}" || -z "${DEPLOY_USER:-}" || -z "${DEPLOY_SSH_KEY:-}" || -z "${DEPLOY_DIR:-}" ]]; then
+            echo "ERROR: Deployment secrets/vars not configured yet. Configure <DEPLOY_TARGET> before releasing." >&2
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "cd '${DEPLOY_DIR}' && IMAGE_TAG='${IMAGE_TAG}' docker compose pull && IMAGE_TAG='${IMAGE_TAG}' docker compose up -d && echo '${IMAGE_TAG}' > .last_good_sha"
+
+      - name: Post-deploy health check
+        env:
+          APP_PUBLIC_URL: ${{ vars.APP_PUBLIC_URL }}
+        run: |
+          if [[ -z "${APP_PUBLIC_URL:-}" ]]; then
+            echo "ERROR: APP_PUBLIC_URL variable is not set." >&2
+            exit 1
+          fi
+          for i in $(seq 1 12); do
+            if curl -fsS "${APP_PUBLIC_URL%/}/api/health" | grep -q '"status":"ok"'; then
+              echo "Health check passed."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "ERROR: Post-deploy health check failed. Run ./scripts/rollback.sh <previous_sha>." >&2
+          exit 1

@@ -27,6 +27,7 @@ def test_settings(tmp_path: Path) -> Settings:
         ai_provider_base_url="",
         ai_rate_limit_per_min=5,
         cors_origins=["http://localhost:5173"],
+        trusted_proxies=["testclient"],
     )
 
 

@@ -1,3 +1,4 @@
+import ipaddress
 import json
 import sqlite3
 import uuid
@@ -36,6 +37,50 @@ def get_db(request: Request) -> Generator[sqlite3.Connection, None, None]:
         yield conn
     finally:
         conn.close()
+
+
+def _is_trusted_proxy(peer_host: str, trusted_proxies: list[str]) -> bool:
+    if peer_host in trusted_proxies:
+        return True
+    try:
+        peer_ip = ipaddress.ip_address(peer_host)
+    except ValueError:
+        return False
+    for entry in trusted_proxies:
+        try:
+            if "/" in entry:
+                if peer_ip in ipaddress.ip_network(entry, strict=False):
+                    return True
+            elif peer_ip == ipaddress.ip_address(entry):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def _extract_client_ip(request: Request, trusted_proxies: list[str]) -> str:
+    peer_host = request.client.host if request.client else "unknown"
+    if not _is_trusted_proxy(peer_host, trusted_proxies):
+        return peer_host
+
+    real_ip = request.headers.get("x-real-ip", "").strip()
+    if real_ip:
+        try:
+            return str(ipaddress.ip_address(real_ip))
+        except ValueError:
+            pass
+
+    forwarded_raw = request.headers.get("x-forwarded-for", "").strip()
+    if forwarded_raw:
+        # Take the rightmost hop appended by the trusted proxy,
+        # never the client-controlled first entry.
+        candidate = forwarded_raw.split(",")[-1].strip()
+        try:
+            return str(ipaddress.ip_address(candidate))
+        except ValueError:
+            pass
+
+    return peer_host
 
 
 def _row_to_project(row: sqlite3.Row, lang: str) -> ProjectItem:
@@ -88,6 +133,14 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type"],
     )
+
+    @app.middleware("http")
+    async def add_security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        return response
 
     if MEDIA_DIR.exists():
         app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
@@ -182,13 +235,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         conn: Annotated[sqlite3.Connection, Depends(get_db)],
     ) -> ChatResponse | JSONResponse:
         cfg: Settings = app.state.settings
-        real_ip = request.headers.get("x-real-ip", "").strip()
-        forwarded_for = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-        client_ip = (
-            real_ip
-            or forwarded_for
-            or (request.client.host if request.client else "unknown")
-        )
+        client_ip = _extract_client_ip(request, cfg.trusted_proxies)
         if not app.state.rate_limiter.allow(client_ip):
             return JSONResponse(
                 status_code=429,

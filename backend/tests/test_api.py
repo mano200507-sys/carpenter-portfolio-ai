@@ -235,3 +235,38 @@ def test_external_ai_blocks_date_and_word_price_promises(tmp_path: Path) -> None
             assert "ten thousand rupees" not in reply
             assert "by friday" not in reply
             assert "in 3 days" not in reply
+
+
+def test_security_headers_and_untrusted_proxy_ip_ignored(tmp_path: Path) -> None:
+    db_file = tmp_path / "sec_headers.db"
+    cfg = Settings(
+        app_env="test",
+        database_path=str(db_file),
+        business_name="Test Carpentry",
+        ai_rate_limit_per_min=2,
+        trusted_proxies=["127.0.0.1"],
+    )
+    from app.main import create_app
+
+    app = create_app(cfg)
+    with TestClient(app) as c:
+        health = c.get("/api/health")
+        assert health.headers.get("x-content-type-options") == "nosniff"
+        assert health.headers.get("x-frame-options") == "DENY"
+        assert health.headers.get("referrer-policy") == "no-referrer"
+
+        payload = {
+            "session_id": "sess-spoof",
+            "language": "en",
+            "messages": [{"role": "user", "content": "Hello"}],
+        }
+        statuses = [
+            c.post(
+                "/api/ai/chat",
+                json=payload,
+                headers={"X-Real-IP": f"203.0.113.{i}", "X-Forwarded-For": f"198.51.100.{i}"},
+            ).status_code
+            for i in range(1, 4)
+        ]
+        # Untrusted peer cannot spoof IP headers to bypass rate limit
+        assert statuses == [200, 200, 429]

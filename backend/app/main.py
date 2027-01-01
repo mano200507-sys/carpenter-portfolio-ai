@@ -72,7 +72,8 @@ def _extract_client_ip(request: Request, trusted_proxies: list[str]) -> str:
 
     forwarded_raw = request.headers.get("x-forwarded-for", "").strip()
     if forwarded_raw:
-        # Take the rightmost hop appended by the trusted reverse proxy, never the client-controlled first entry.
+        # Take the rightmost hop appended by the trusted proxy,
+        # never the client-controlled first entry.
         candidate = forwarded_raw.split(",")[-1].strip()
         try:
             return str(ipaddress.ip_address(candidate))
